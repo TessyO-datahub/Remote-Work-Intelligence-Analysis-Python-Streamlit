@@ -1,89 +1,148 @@
-# Remote Work Intelligence Analysis (2020–2021)
+# Remote Work Intelligence Analysis (2020–2021) | Python | Jupyter Notebook | Pandas | NumPy | Matplotlib | Plotly | Seaborn | Streamlit
 
-An end-to-end data cleaning, exploratory analysis, and interactive Streamlit dashboard project examining remote work adoption, post-COVID employee preferences, self-reported productivity, barriers, and employer hybrid policies across the 2020 and 2021 Remote Work Surveys (`n = 3,019` combined responses).
+## Project Overview
+
+This project analyzes remote working trends, employee experiences, workplace barriers, productivity, and hybrid work preferences using the 2020 and 2021 Remote Working Survey datasets.
+
+The objective was to assess how employees experienced remote work, identify key drivers of employee preferences, evaluate organizational readiness, and provide recommendations for organizations designing future remote and hybrid work policies.
+
+---
+![dashboard_screenshot](dashboard_screenshot.png)  
+
+## Project Files
+
+- [Executive_Report_Remote_Work_Intelligence_Analysis](/Executive_Report_Remote_Work_Intelligence_Analysis.pdf)
+- [Methodology_Remote_Work_Intelligence_Analysis](/Methodology_Remote_Work_Intelligence_Analysis.pdf)
+- [Dashboard_Validation_Evidence_Remote_Work_Intelligence_Analysis](/Dashboard_Validation_Evidence_Remote_Work_Intelligence_Analysis.pdf)
+- [remote_work_intelligence_analysis_notebook](/remote_work_intelligence_analysis.ipynb)
+- [Dashboard_Images](/dashboard_screenshots.pdf)
+
+## Business Problem
+
+The COVID-19 pandemic accelerated the adoption of remote work across industries. Organizations needed to understand:
+
+- How much remote work employees actually performed.
+- How much remote work employees preferred.
+- The impact of remote work on productivity.
+- Key barriers to effective remote work.
+- Employee perceptions of organizational support.
+- Preferences for hybrid work arrangements.
+
+This analysis was conducted to support evidence-based workplace policy decisions.
 
 ---
 
-## Project Structure
+## Dataset Information
 
-```text
-remote_work_intelligence_analysis/
-├── data/
-│   ├── 2020_rws_clean.csv          # Cleaned 2020 Remote Work Survey dataset (n = 1,507)
-│   └── 2021_rws_clean.csv          # Cleaned 2021 Remote Work Survey dataset (n = 1,512)
-├── dashboard/
-│   ├── app.py                      # Multi-page interactive Streamlit dashboard
-│   └── validate.py                 # Independent KPI & denominator verification script
-├── notebooks/                      # Data cleaning & exploratory analysis notebooks
-├── requirements.txt                # Python dependencies
-└── README.md                       # Project documentation & validation summary
-```
+Two survey datasets were analyzed:
+
+| Dataset | Responses | Variables |
+|----------|----------:|----------:|
+| Remote Working Survey 2020 | 1,507 | 73 |
+| Remote Working Survey 2021 | 1,512 | 109 |
+
+Total responses analyzed: **3,019**
 
 ---
 
-## Dashboard Overview
+## Tools Used
 
-The Streamlit application (`dashboard/app.py`) organizes findings across **five interactive pages** with global sidebar filters for **Survey Year**, **Location (Metro / Regional)**, **Organisation Size**, and **Occupation Group**:
+- **Python**
+  - Pandas
+  - NumPy
+  - Data Cleaning & Preparation
 
-1. **Remote Work Overview:** Top-line respondent KPIs, remote-working participation distributions, post-COVID remote work preferences, and occupation/industry breakdowns.
-2. **Remote Work Preferences:** Side-by-side comparison of actual reported remote time vs. preferred post-COVID remote time across survey years, Metro vs. Regional locations, organisation sizes, and industries.
-3. **Productivity & Employee Experience:** Self-reported hourly productivity distributions (2020 vs. 2021), organizational support and satisfaction indicators, collaboration perceptions, and daily time allocation comparing workplace days against remote days.
-4. **Remote Work Barriers:** 2020 Best-Worst Scaling rankings (most vs. least significant barriers), demographic barrier comparisons, and 2021 6-month improvement vs. deterioration trajectories among affected workers.
-5. **Employer Policies & Hybrid Work (2021):** Post-COVID policy updates, employee policy sentiment, required workplace attendance mandates, and actual vs. preferred split-day hybrid work frequency.
+- **Streamlit**
+  - Interactive Dashboard Development
 
----
-
-## Setup & Installation
-
-### 1. Clone the Repository
-```bash
-git clone https://github.com<your-username>/remote_work_intelligence_analysis.git
-cd remote_work_intelligence_analysis
-```
-
-### 2. Create a Virtual Environment & Install Dependencies
-```bash
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-pip freeze > requirements.txt
-```
-
-### 3. Run the Streamlit Dashboard
-```bash
-streamlit run dashboard/app.py
-```
-
-### 4. Run the Validation Script
-```bash
-python dashboard/validate.py
-```
+- **Plotly**
+  - Interactive Visualizations
 
 ---
 
-## Key Analytical Findings
+## Data Preparation
 
-* **Sustained Demand for Remote Work:** Across both survey waves, **93.1%** of valid respondents (`93.5%` in 2020; `92.7%` in 2021) prefer to work remotely at least part of the time after COVID-19.
-* **Self-Reported Productivity & Time Savings:** The majority of respondents report equal or higher hourly productivity when working remotely, while 2021 time-use logs highlight substantial reductions in daily commuting/preparation time on remote days.
-* **Social Isolation & Collaboration Remain Key Friction Points:** In both 2020 Best-Worst rankings and 2021 6-month trajectories, *feeling left out/isolated* and *difficulty collaborating remotely* rank among the most persistent barriers.
-* **Positive Reception to Updated Employer Policies:** In 2021, **72.9%** of respondents reported that their employer had updated its remote work policy, and **69.5%** expressed positive sentiment toward their employer's policy (`10.8%` negative).
+The following preparation activities were completed:
+
+- Imported and assessed both survey datasets.
+- Investigated missing values and duplicate records.
+- Standardized column names.
+- Standardized comparable response categories.
+- Created occupation group mappings to align survey years.
+- Added survey year identifiers.
+- Identified common and year-specific survey questions.
+- Prepared clean datasets for analysis and dashboard development.
 
 ---
 
-## Dashboard Validation & Methodology (Task 8)
+## Key Findings
 
-Independent verification (`dashboard/validate.py`) confirmed that all dashboard KPIs, filter subsets, and percentage denominators match the cleaned datasets:
+### Remote Work Adoption and Preferences
 
-1. **Sample Counts & Year Filters:** 2020 (`n = 1,507`) and 2021 (`n = 1,512`) subsets sum cleanly to `3,019` combined respondents.
-2. **Post-COVID Remote Work Preference:** Excluding `136` missing responses in 2020 (`n = 2,883` valid respondents), `93.1%` of respondents (`93.5%` in 2020; `92.7%` in 2021) prefer working remotely at least part of the time.
-3. **Employer Policy & Sentiment (2021):** `72.9%` (`n = 1,512`) reported updated employer policies, and `69.5%` reported positive sentiment (`10.8%` negative).
-4. **Skip-Logic & Conditional Denominators:**
-   * Split-day hybrid frequency excludes `591` skip-logic `NaN` records (`n = 921` valid), avoiding an artificial `39.1%` inflation in non-participation.
-   * 2021 barrier trajectories exclude `"Not a barrier for me"` so percentages reflect affected workers (e.g., `12.4%` worsened among `1,108` affected workers for caring responsibilities vs. `9.1%` unconditioned).
-5. **Cross-Year Wording & Reference Period Caveats:**
-   * The 2020 and 2021 surveys represent independent cross-sectional samples rather than a matched longitudinal panel.
-   * Participation reference periods differ: *"in the last 3 months"* (2020) vs. *"in the last quarter of 2020"* (2021).
-   * Barrier modules changed from Best-Worst Scaling (2020) to 6-month improvement/deterioration ratings (2021), and extreme productivity wording shifted slightly from *"or less"* (2020) to *"or worse"* (2021).
+- 93.1% of respondents expressed some preference for remote work.
+- In 2020, 36% of respondents reported working remotely 100% of the time.
+- By comparison, only 24% reported working remotely 100% of the time in the 2021 survey period.
+- Despite widespread remote work participation, the most common preference was to work remotely approximately 50% of the time.
 
-### Author
-Tessy Odiley | AnalystLab Africa
+### Industry Differences
+
+- Administrative and Support Services employees reported some of the strongest preferences for remote work.
+- Education and Training respondents showed the strongest preference for fully on-site work.
+
+### Organization Size
+
+- Self-employed individuals and sole operators displayed the strongest preference for extensive remote work.
+- Employees in larger organizations generally preferred hybrid work arrangements.
+
+### Productivity
+
+- Most respondents reported that productivity remained similar when working remotely compared to working at their employer's workplace.
+- Relatively few respondents reported productivity declines.
+
+### Collaboration and Organizational Support
+
+- Most employees believed remote collaboration was possible and effective.
+- However, many respondents still preferred opportunities for face-to-face interaction.
+
+### Remote Work Barriers
+
+- Difficulty collaborating remotely, lack of motivation, and feeling isolated emerged as the most significant barriers.
+- Perceptions of isolation worsened between survey periods despite improvements in several other barriers.
+
+---
+
+## Business Recommendations
+
+Based on the findings:
+
+1. Adopt hybrid work arrangements that balance flexibility and collaboration.
+2. Develop industry-specific remote work policies.
+3. Invest in collaboration and communication technologies.
+4. Strengthen management training for remote teams.
+5. Implement employee well-being initiatives aimed at reducing isolation.
+6. Monitor productivity and employee engagement using objective performance measures.
+
+---
+
+## Assumptions
+
+- Survey responses accurately reflect employee experiences and perceptions.
+- Comparable questions measure the same underlying concepts across survey years.
+- Respondents are broadly representative of remote-working employees across industries.
+
+---
+
+## Limitations
+
+- The analysis relies on self-reported survey data.
+- Survey structures differed between 2020 and 2021.
+- Productivity measures are perception-based rather than objectively measured.
+- Certain survey questions contained missing responses.
+
+---
+
+## Author
+
+**Tessy Odiley | AnalystLab Africa**
+
+Data Analytics | Business Intelligence | Dashboard Development | Data Visualization
